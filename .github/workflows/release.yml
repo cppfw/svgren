@@ -1,0 +1,24 @@
+name: release
+on:
+  workflow_dispatch:
+    inputs:
+      type:
+        description: 'Release type'
+        required: true
+        default: 'patch'
+        type: choice
+        options:
+        - patch
+        - any
+      message:
+        description: 'Release message, required for patch (will be added to debian/changelog), ignored for any.'
+        required: false
+        type: string
+jobs:
+  release:
+    uses: cppfw/myci/.github/workflows/release.yml@main
+    with:
+      type: ${{ inputs.type }}
+      message: "${{ inputs.message }}"
+    secrets:
+      MYCI_GIT_ACCESS_TOKEN: ${{ secrets.MYCI_GIT_ACCESS_TOKEN }}
